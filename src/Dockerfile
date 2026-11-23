@@ -22,7 +22,7 @@ ARG NODE_26=26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a98194
 ARG IMAGE_VERSION
 ARG SOURCE_DATE_EPOCH
 ARG CREATED
-ARG GIT_SHA
+ARG REVISION
 
 FROM ${BASE_IMAGE} AS build
 
@@ -58,7 +58,7 @@ ARG IMAGE_VERSION
 ARG BASE_IMAGE
 ARG LIBSTDCXX_VERSION
 ARG CREATED
-ARG GIT_SHA
+ARG REVISION
 
 RUN apk add --no-cache --no-logfile libstdc++=${LIBSTDCXX_VERSION} \
     && echo "nonroot:x:65532:65532:nonroot:/home/nonroot:/sbin/nologin" >> /etc/passwd \
@@ -69,7 +69,7 @@ COPY --from=build /rootfs/usr/local/bin/ /usr/local/bin/
 
 LABEL org.opencontainers.image.title="aube" \
     org.opencontainers.image.description="Minimal aube Docker image for build stages, with or without Node.js." \
-    org.opencontainers.image.revision="${GIT_SHA}" \
+    org.opencontainers.image.revision="${REVISION}" \
     org.opencontainers.image.created="${CREATED}" \
     org.opencontainers.image.licenses="AGPL-3.0-or-later AND MIT" \
     org.opencontainers.image.authors="PeakImages" \
@@ -124,14 +124,14 @@ FROM scratch AS default
 ARG AUBE_VERSION
 ARG IMAGE_VERSION
 ARG CREATED
-ARG GIT_SHA
+ARG REVISION
 
 COPY --from=build /rootfs/ /
 
 LABEL org.opencontainers.image.title="aube" \
     org.opencontainers.image.description="Minimal aube Docker image for build stages, with or without Node.js." \
     org.opencontainers.image.version="${AUBE_VERSION}-v${IMAGE_VERSION}" \
-    org.opencontainers.image.revision="${GIT_SHA}" \
+    org.opencontainers.image.revision="${REVISION}" \
     org.opencontainers.image.created="${CREATED}" \
     org.opencontainers.image.licenses="AGPL-3.0-or-later AND MIT" \
     org.opencontainers.image.authors="PeakImages" \
