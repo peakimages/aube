@@ -1,18 +1,18 @@
 {
 	"aube": {
 		"latest": {
-			"version": "2.11.0",
-			"commit": "083c8d28179d9698c5686e4c23af24ca994f9d17",
+			"version": "2.11.1",
+			"commit": "4cd80b8b0597138ba89a658bdb0ea4fbc3a7bb91",
 			"platforms": {
 				"linux/amd64": {
-					"url": "https://github.com/aubepkg/aube/releases/download/v2.11.0/aube-v2.11.0-x86_64-unknown-linux-musl.tar.gz",
-					"size": 25937706,
-					"sha256": "d6f5174431ace30275ec76887fe28dbf7c4b295e7b621d9706015ed47636c442"
+					"url": "https://github.com/aubepkg/aube/releases/download/v2.11.1/aube-v2.11.1-x86_64-unknown-linux-musl.tar.gz",
+					"size": 25978088,
+					"sha256": "1d669e0f8b7e120c23fd7520a20cebf1c8b3a2f7bd0eddf4da6ade3a66e78663"
 				},
 				"linux/arm64": {
-					"url": "https://github.com/aubepkg/aube/releases/download/v2.11.0/aube-v2.11.0-aarch64-unknown-linux-musl.tar.gz",
-					"size": 25722563,
-					"sha256": "2c68858afe1c382e3067259f7a171c4f4fae8d56bd5731c6b1c5b463a0a0e57a"
+					"url": "https://github.com/aubepkg/aube/releases/download/v2.11.1/aube-v2.11.1-aarch64-unknown-linux-musl.tar.gz",
+					"size": 25775491,
+					"sha256": "a22226b9b041fa619dd83f94715a1bfd22a3790759cc3113f23b9fb2a599f1ef"
 				}
 			}
 		}
