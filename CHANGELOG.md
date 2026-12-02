@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.11.2-v0.1.0] - 2026-12-02
+
+### Changed
+
+- aube from v2.11.1 to v2.11.2, see its [release notes](https://github.com/aubepkg/aube/releases/tag/v2.11.2)
+
 ## [v2.11.1-v0.1.0] - 2026-11-29
 
 ### Changed
