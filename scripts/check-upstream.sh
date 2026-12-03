@@ -7,7 +7,6 @@ IDENTITY="^https://github\\.com/$REPOSITORY/\\.github/workflows/[^/@]+@refs/head
 ISSUER=https://token.actions.githubusercontent.com
 # https://github.com/sigstore/cosign/releases/tag/v3.1.4
 COSIGN=ghcr.io/sigstore/cosign/cosign:v3.1.4
-BODY_FILE="${BODY_FILE:-/dev/null}"
 VERSION_FILE=release.json
 WORK_DIR="$(mktemp -d)"
 
@@ -24,7 +23,7 @@ cd "$(dirname "$0")/.."
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 main() {
-	[ -z "$OPTION" ] || die "'$OPTION' is not an option, expected none"
+	[[ "$OPTION" =~ ^(--pull-request)?$ ]] || die "'$OPTION' is not an option, expected --pull-request or none"
 	docker info > /dev/null 2>&1 || die "docker is not running"
 	read_newest_release
 	compare_with_pinned
@@ -36,6 +35,7 @@ main() {
 	link_release_notes
 	write_notes
 	update_changelog
+	open_pull_request
 }
 
 read_newest_release() {
@@ -121,7 +121,6 @@ link_release_notes() {
 
 write_notes() {
 	printf -- '### Changed\n\n- aube from v%s to v%s, see %s\n' "$pinned" "$version" "$notes" > "$WORK_DIR/notes.md"
-	printf -- '## Changes\n\n- Bump aube version from v%s to v%s, see %s\n' "$pinned" "$version" "$notes" > "$BODY_FILE"
 }
 
 update_changelog() {
@@ -143,6 +142,31 @@ update_changelog() {
 	' CHANGELOG.md > "$WORK_DIR/CHANGELOG.md"
 	cp "$WORK_DIR/CHANGELOG.md" CHANGELOG.md
 	ok "CHANGELOG.md lists aube $version under $BOLD## [$tag]$RESET"
+}
+
+open_pull_request() {
+	local title="feat(release): bump aube version to v$version" branch="feat/aube-v$version" base new_pr open_pr
+	cp "$WORK_DIR/notes.md" "$WORK_DIR/body.md"
+	base="$(git branch --show-current)"
+	[ "$base" = main ] || branch="$branch-${base//\//-}"
+	if [ "$OPTION" != --pull-request ]; then
+		info "--pull-request opens $title from $branch"
+		return
+	fi
+	if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then
+		info "$branch exists on origin already, its pull request is open or the branch was kept"
+		return
+	fi
+	printf '\n> [!IMPORTANT]\n> Squash merge this PR to keep the commit history clean.\n' >> "$WORK_DIR/body.md"
+	gh auth setup-git
+	git switch --quiet --create "$branch"
+	git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --all --quiet --message "$title"
+	git push --quiet --set-upstream origin "$branch"
+	new_pr="$(gh pr create --base "$base" --head "$branch" --title "$title" --label bot/upstream --body-file "$WORK_DIR/body.md")"
+	for open_pr in $(gh pr list --label bot/upstream --base "$base" --json url --jq '.[].url'); do
+		[ "$open_pr" = "$new_pr" ] || gh pr close "$open_pr" --delete-branch --comment "Superseded by $new_pr"
+	done
+	ok "$BOLD$new_pr$RESET opens $title"
 }
 
 notes_url() { echo "https://github.com/$REPOSITORY/releases/tag/v$1"; }
