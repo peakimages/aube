@@ -125,7 +125,7 @@ jobs:
             [ "$flavor" = default ] || suffix="-$flavor"
             mkdir "$RUNNER_TEMP/$flavor"
             mv "$RUNNER_TEMP"/images/image-latest-"$flavor"-* "$RUNNER_TEMP/$flavor/"
-            IMAGE_NAME="$TAG$suffix" OUTPUT_FILE="$RUNNER_TEMP/size-$flavor.md" scripts/size.sh "$RUNNER_TEMP/$flavor" "peakimages/aube:latest$suffix"
+            IMAGE_NAME="$TAG$suffix" OUTPUT_FILE="$RUNNER_TEMP/size-$flavor.md" scripts/size.sh "$RUNNER_TEMP/$flavor" "ghcr.io/peakimages/aube:latest$suffix"
             cat "$RUNNER_TEMP/size-$flavor.md" >> "$RUNNER_TEMP/size.md"
           done
           cat "$RUNNER_TEMP/size.md" >> "$GITHUB_STEP_SUMMARY"
