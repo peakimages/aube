@@ -32,6 +32,12 @@ aube ships as one static binary and has no official image. Bringing it into a bu
 
 aube reads the lockfile a project already has, `aube-lock.yaml`, `pnpm-lock.yaml`, `package-lock.json`, `yarn.lock` or `bun.lock`, and keeps its format.
 
+### Docker Pull
+
+```sh
+docker pull peakimages/aube:2.11.2-node24-v0.1.0
+```
+
 > [!NOTE]
 > The layers of the image are compressed with zstd, pulling it needs Docker Engine 23.0 or later.
 
