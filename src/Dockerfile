@@ -36,7 +36,7 @@ RUN apk add --no-cache binutils curl jq
 WORKDIR /src
 COPY --chmod=0644 upstream.json verify.sh ./
 RUN jq --arg version "$AUBE_VERSION" --arg platform "$TARGETPLATFORM" '.aube[] | select(.version == $version) | .platforms[$platform]' upstream.json > aube.json \
-    && curl --proto '=https' --tlsv1.2 -sSfL --retry 3 -o aube.tar.gz "$(jq -r .url aube.json)" \
+    && curl --proto '=https' --proto-redir '=https' --tlsv1.2 -sSfL --retry 3 -o aube.tar.gz "$(jq -r .url aube.json)" \
     && sh verify.sh
 
 COPY --chmod=0644 rootfs.sh /src/
