@@ -237,7 +237,7 @@ next_version() {
 notes_url() { echo "https://github.com/$REPOSITORY/releases/tag/v$1"; }
 
 fetch() {
-	curl --proto '=https' --tlsv1.2 -sSfL --retry 3 -o "$1" "https://github.com/$REPOSITORY/releases/download/v$version/$2"
+	curl --proto '=https' --proto-redir '=https' --tlsv1.2 -sSfL --retry 3 -o "$1" "https://github.com/$REPOSITORY/releases/download/v$version/$2"
 }
 
 archive() {
