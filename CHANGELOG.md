@@ -10,8 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- node image from 24.22.3-alpine3.24 to 24.23.0-alpine3.24, see its [tags](https://hub.docker.com/_/node/tags?name=24-alpine3.24)
-- node image from 26.13.1-alpine3.24 to 26.14.0-alpine3.24, see its [tags](https://hub.docker.com/_/node/tags?name=26-alpine3.24)
+- `node` image of the `node24-binary` stage from 24.22.3-alpine3.24 to 24.23.0-alpine3.24, see its [release notes](https://github.com/nodejs/node/releases/tag/v24.23.0)
+- `node` image of the `node26-binary` stage from 26.13.1-alpine3.24 to 26.14.0-alpine3.24, see its [release notes](https://github.com/nodejs/node/releases/tag/v26.14.0)
 
 ## [v2.11.2-v0.1.0] - 2026-12-02
 
