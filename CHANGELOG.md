@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.11.3-v0.2.0] - 2026-12-04
+
+### Changed
+
+- aube from v2.11.2 to v2.11.3, see its [release notes](https://github.com/aubepkg/aube/releases/tag/v2.11.3)
+- alpine image from 3.24.4 to 3.25.0, see its [tags](https://hub.docker.com/_/alpine/tags?name=3.25.0)
+- Alpine branch of the packages from v3.24 to v3.25, the branch of the base image
+- libstdc++ from 15.2.0-r5 to 15.2.0-r9, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libstdc++)
+- libatomic from 15.2.0-r5 to 15.2.0-r9, see its [package](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libatomic)
+
 ## [v2.11.2-v0.1.1] - 2026-12-03
 
 ### Changed

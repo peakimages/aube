@@ -1,16 +1,16 @@
 # syntax=docker/dockerfile:1
 
 # Set by scripts/check-upstream.sh
-ARG AUBE_VERSION=2.11.2
+ARG AUBE_VERSION=2.11.3
 
 # Dependencies
-# https://hub.docker.com/_/alpine/tags?name=3.24.4
-ARG BASE_IMAGE=alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-ARG DISTRO=alpine-3.24
-# https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/libstdc++
-ARG LIBSTDCXX_VERSION=15.2.0-r5
-# https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/libatomic
-ARG LIBATOMIC_VERSION=15.2.0-r5
+# https://hub.docker.com/_/alpine/tags?name=3.25.0
+ARG BASE_IMAGE=alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+ARG DISTRO=alpine-3.25
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libstdc++
+ARG LIBSTDCXX_VERSION=15.2.0-r9
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libatomic
+ARG LIBATOMIC_VERSION=15.2.0-r9
 # https://hub.docker.com/_/node/tags?name=22-alpine3.24
 ARG NODE_22=22.23.5-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
 # https://hub.docker.com/_/node/tags?name=24-alpine3.24
