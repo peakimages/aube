@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Alpine from the 3.24 line to the 3.25 line with its packages, see its [release notes](https://alpinelinux.org/posts/alpine-3.25.0-released/)
 - aube from v2.11.2 to v2.11.3, see its [release notes](https://github.com/aubepkg/aube/releases/tag/v2.11.3)
-- Build stage and the base of the Node.js flavors from the official alpine image to the builder variant of peakimages/alpine
+- Build stage and the base of the Node.js flavors from the official alpine image to the builder variant of [peakimages/alpine](https://github.com/peakimages/alpine)
 
 ### Fixed
 
