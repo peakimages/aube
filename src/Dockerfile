@@ -5,8 +5,8 @@
 ARG AUBE_VERSION=2.11.2
 
 # Dependencies
-# https://hub.docker.com/_/alpine/tags?name=3.24.4
-ARG BASE_IMAGE=alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+# https://hub.docker.com/r/peakimages/alpine/tags?name=3.24.4-builder-v0.1.0
+ARG BASE_IMAGE=peakimages/alpine:3.24.4-builder-v0.1.0@sha256:488945ce8e060daac0860544c1fc8e6fe355c8d0c1b0f892b15787c81c208571
 ARG DISTRO=alpine-3.24
 # https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/libstdc++
 ARG LIBSTDCXX_VERSION=15.2.0-r5
@@ -64,10 +64,7 @@ ARG LIBSTDCXX_VERSION
 ARG CREATED
 ARG REVISION
 
-RUN apk add --no-cache --no-logfile libstdc++=${LIBSTDCXX_VERSION} \
-    && echo "nonroot:x:65532:65532:nonroot:/home/nonroot:/sbin/nologin" >> /etc/passwd \
-    && echo "nonroot:x:65532:" >> /etc/group \
-    && install -d -o 65532 -g 65532 /home/nonroot
+RUN apk add --no-cache --no-logfile libstdc++=${LIBSTDCXX_VERSION}
 
 COPY --from=build /rootfs/usr/local/bin/ /usr/local/bin/
 
@@ -81,7 +78,7 @@ LABEL org.opencontainers.image.title="aube" \
     org.opencontainers.image.url="https://hub.docker.com/r/peakimages/aube" \
     org.opencontainers.image.documentation="https://github.com/peakimages/aube#readme" \
     org.opencontainers.image.source="https://github.com/peakimages/aube" \
-    org.opencontainers.image.base.name="docker.io/library/${BASE_IMAGE%%@*}" \
+    org.opencontainers.image.base.name="docker.io/${BASE_IMAGE%%@*}" \
     org.opencontainers.image.base.digest="${BASE_IMAGE##*@}" \
     dev.peakimages.image.version="${IMAGE_VERSION}" \
     dev.peakimages.image.upstream.version="${AUBE_VERSION}" \
