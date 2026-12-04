@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.11.3-v0.2.0] - 2026-12-04
+
+### Changed
+
+- Alpine from the 3.24 line to the 3.25 line with its packages, see its [release notes](https://alpinelinux.org/posts/alpine-3.25.0-released/)
+- aube from v2.11.2 to v2.11.3, see its [release notes](https://github.com/aubepkg/aube/releases/tag/v2.11.3)
+- Build stage and the base of the Node.js flavors from the official alpine image to the builder variant of peakimages/alpine
+
+### Fixed
+
+- Rebuilds giving another image once Alpine updated binutils, which strips the binary, or another package of the build stage, every package the build stage installs is now pinned
+- Rebuilds of an older commit giving a different image digest per platform once BuildKit or the Dockerfile frontend released a new version, every commit now pins the exact versions of buildx, BuildKit, the Dockerfile frontend and the SBOM generator it builds with
+
+### Refactored
+
+- Renamed the build argument `GIT_SHA` to `REVISION`
+
 ## [v2.11.2-v0.1.1] - 2026-12-03
 
 ### Changed
