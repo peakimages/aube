@@ -2,7 +2,7 @@
 # https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.29.0
 
 # Set by scripts/check-upstream.sh
-ARG AUBE_VERSION=2.11.2
+ARG AUBE_VERSION=2.11.3
 
 # Dependencies
 # https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.0-builder-v0.2.0
