@@ -5,13 +5,13 @@
 ARG AUBE_VERSION=2.11.2
 
 # Dependencies
-# https://hub.docker.com/r/peakimages/alpine/tags?name=3.24.4-builder-v0.1.0
-ARG BASE_IMAGE=peakimages/alpine:3.24.4-builder-v0.1.0@sha256:488945ce8e060daac0860544c1fc8e6fe355c8d0c1b0f892b15787c81c208571
-ARG DISTRO=alpine-3.24
-# https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/libstdc++
-ARG LIBSTDCXX_VERSION=15.2.0-r5
-# https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/libatomic
-ARG LIBATOMIC_VERSION=15.2.0-r5
+# https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.0-builder-v0.2.0
+ARG BASE_IMAGE=peakimages/alpine:3.25.0-builder-v0.2.0@sha256:d73c5bfb7b3bb31304edf2e9bda3a3def7528bc624df2bfa64f245d168ff93d2
+ARG DISTRO=alpine-3.25
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libstdc++
+ARG LIBSTDCXX_VERSION=15.2.0-r9
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libatomic
+ARG LIBATOMIC_VERSION=15.2.0-r9
 # https://hub.docker.com/_/node/tags?name=22-alpine3.24
 # https://github.com/nodejs/node/releases/tag/v22.23.5
 ARG NODE_22=22.23.5-alpine3.24@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
