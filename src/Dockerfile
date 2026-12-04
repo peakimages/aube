@@ -21,6 +21,12 @@ ARG NODE_24=24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a1968
 # https://hub.docker.com/_/node/tags?name=26-alpine3.24
 # https://github.com/nodejs/node/releases/tag/v26.14.0
 ARG NODE_26=26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/binutils
+ARG BINUTILS_VERSION=2.45.1-r1
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/curl
+ARG CURL_VERSION=8.23.0-r0
+# https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/jq
+ARG JQ_VERSION=1.8.2-r0
 
 # Set by the build workflow
 ARG IMAGE_VERSION
@@ -32,10 +38,11 @@ FROM ${BASE_IMAGE} AS build
 
 ARG AUBE_VERSION
 ARG TARGETPLATFORM
+ARG BINUTILS_VERSION
+ARG CURL_VERSION
+ARG JQ_VERSION
 
-# binutils, curl and jq are only used during the build stage, so they are not pinned to a specific version
-# hadolint ignore=DL3018
-RUN apk add --no-cache binutils curl jq
+RUN apk add --no-cache binutils=${BINUTILS_VERSION} curl=${CURL_VERSION} jq=${JQ_VERSION}
 
 WORKDIR /src
 COPY --chmod=0644 upstream.json verify.sh ./
