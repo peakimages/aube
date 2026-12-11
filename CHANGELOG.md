@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.11.3-v0.2.1] - 2026-12-10
+
+### Changed
+
+- `node` image of the `node22-binary` stage from 22.23.5-alpine3.24 to 22.24.0-alpine3.24, see its [release notes](https://github.com/nodejs/node/releases/tag/v22.24.0)
+- `node` image of the `node24-binary` stage from 24.23.0-alpine3.24 to 24.24.0-alpine3.24, see its [release notes](https://github.com/nodejs/node/releases/tag/v24.24.0)
+- `node` image of the `node26-binary` stage from 26.14.0-alpine3.24 to 26.15.0-alpine3.24, see its [release notes](https://github.com/nodejs/node/releases/tag/v26.15.0)
+
 ## [v2.11.3-v0.2.0] - 2026-12-04
 
 ### Changed
