@@ -19,8 +19,8 @@ ARG NODE_22=22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf2
 # https://github.com/nodejs/node/releases/tag/v24.24.0
 ARG NODE_24=24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
 # https://hub.docker.com/_/node/tags?name=26-alpine3.24
-# https://github.com/nodejs/node/releases/tag/v26.15.0
-ARG NODE_26=26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392
+# https://github.com/nodejs/node/releases/tag/v26.15.1
+ARG NODE_26=26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/binutils
 ARG BINUTILS_VERSION=2.45.1-r1
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/curl

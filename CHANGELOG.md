@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.12.1-v0.2.3] - 2026-12-17
+
+### Changed
+
+- `node` image of the `node26-binary` stage from 26.15.0-alpine3.24 to 26.15.1-alpine3.24, see its [release notes](https://github.com/nodejs/node/releases/tag/v26.15.1)
+
 ## [v2.12.1-v0.2.2] - 2026-12-17
 
 ### Changed
