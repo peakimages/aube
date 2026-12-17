@@ -2,11 +2,11 @@
 # https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.29.0
 
 # Set by scripts/check-upstream.sh
-ARG AUBE_VERSION=2.11.3
+ARG AUBE_VERSION=2.12.1
 
 # Dependencies
-# https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.0-builder-v0.2.0
-ARG BASE_IMAGE=peakimages/alpine:3.25.0-builder-v0.2.0@sha256:d73c5bfb7b3bb31304edf2e9bda3a3def7528bc624df2bfa64f245d168ff93d2
+# https://hub.docker.com/r/peakimages/alpine/tags?name=3.25.1-builder-v0.2.3
+ARG BASE_IMAGE=peakimages/alpine:3.25.1-builder-v0.2.3@sha256:dbd1f29d00255b39bbdf54d7ac9721b98f05ee3862c66993e111af8ce246328a
 ARG DISTRO=alpine-3.25
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libstdc++
 ARG LIBSTDCXX_VERSION=15.2.0-r9
@@ -24,7 +24,7 @@ ARG NODE_26=26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e99858159
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/binutils
 ARG BINUTILS_VERSION=2.45.1-r1
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/curl
-ARG CURL_VERSION=8.23.0-r0
+ARG CURL_VERSION=8.24.0-r0
 # https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/jq
 ARG JQ_VERSION=1.8.2-r0
 
