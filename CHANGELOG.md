@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v2.14.0-v0.2.4] - 2026-12-27
+
+### Changed
+
+- aube from v2.13.0 to v2.14.0, see its [release notes](https://github.com/aubepkg/aube/releases/tag/v2.14.0)
+- `peakimages/alpine` image of the `build` and `node` stages from 3.25.1-builder-v0.2.3 to 3.25.1-builder-v0.2.4
+
 ## [v2.13.0-v0.2.3] - 2026-12-20
 
 ### Changed
